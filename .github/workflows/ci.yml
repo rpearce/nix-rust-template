@@ -23,13 +23,13 @@ jobs:
       # Needed by cache-nix-action to purge old caches.
       actions: write
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
 
-      - uses: cachix/install-nix-action@v31
+      - uses: cachix/install-nix-action@v31.11.5
 
       # Cache the Nix store between runs so the toolchain and dependencies are
       # only downloaded when the inputs change.
-      - uses: nix-community/cache-nix-action@v7
+      - uses: nix-community/cache-nix-action@v7.0.2
         with:
           primary-key: nix-${{ runner.os }}-${{ hashFiles('**/*.nix', '**/flake.lock', '**/rust-toolchain.toml', '**/Cargo.lock') }}
           restore-prefixes-first-match: nix-${{ runner.os }}-
