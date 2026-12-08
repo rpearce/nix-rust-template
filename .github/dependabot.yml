@@ -1,0 +1,21 @@
+version: 2
+
+updates:
+  # Bumps to actions also update .github/workflows/actions.lock.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  # crane builds from Cargo.lock directly (no cargoHash), so these bumps
+  # don't need any Nix changes.
+  - package-ecosystem: cargo
+    directory: /
+    schedule:
+      interval: weekly
+
+  # The nixos/nix base image in the Dockerfile.
+  - package-ecosystem: docker
+    directory: /
+    schedule:
+      interval: weekly
