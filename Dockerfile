@@ -3,7 +3,7 @@
 # The image only provides Nix itself. The Rust toolchain, tools and checks
 # all come from the flake, exactly as they do outside Docker. See
 # docker-compose.yml for the volumes that make repeated runs fast.
-FROM nixos/nix:2.35.2
+FROM nixos/nix:2.36.0
 
 # Flakes are still behind a feature flag in Nix.
 ENV NIX_CONFIG="experimental-features = nix-command flakes"
